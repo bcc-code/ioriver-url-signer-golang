@@ -1,12 +1,12 @@
-# url-signer-golang
+# ioriver-url-signer-golang
 
-Library-only Go port of [`url-signer-python`](../url-signer-python) (the `ioriver` package). Generates CDN signed-URL parameter strings for CloudFront, Fastly, and Akamai. No service, no CLI.
+Library-only Go port of [`ioriver/url-signer-python`](https://github.com/ioriver/url-signer-python) (the `ioriver` Python package). Generates CDN signed-URL parameter strings for CloudFront, Fastly, and Akamai. No service, no CLI.
 
 ## Parity rule
 
 Output must remain **byte-identical** to the Python signer's output for the same inputs. The two tests in `signer_test.go` use the same private key and the same expected strings as the Python repo and are the parity oracle. If you change a signing path, both tests must still pass.
 
-The shared private key lives at `testdata/private_key.pem` (copy of `url-signer-python/tests/private_key.pem`).
+The shared private key lives at `testdata/private_key.pem` (copy of [`tests/private_key.pem`](https://github.com/ioriver/url-signer-python/blob/main/tests/private_key.pem) from the upstream Python repo).
 
 ## Field-ordering gotchas
 
@@ -26,4 +26,4 @@ The token format is `[ip=...~][st=...~]exp=...~acl=...~hmac=<sha256_hex>`. The e
 
 ## Cross-reference
 
-When behavior is unclear, check the Python source: `../url-signer-python/ioriver/url_signer.py`.
+When behavior is unclear, check the upstream Python source: [`ioriver/url_signer.py`](https://github.com/ioriver/url-signer-python/blob/main/ioriver/url_signer.py).
