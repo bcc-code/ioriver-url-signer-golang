@@ -16,10 +16,18 @@ func (s *Signer) signFastly(p Policy) (string, error) {
 		return "", err
 	}
 
+	// Unpadded base64, deliberately diverging from ioriver's reference signer
+	// (url-signer-python uses a plain base64.b64encode, i.e. padded). The '='
+	// padding is unusable in practice: ioriver forwards the signing params to the
+	// origin verbatim and there is no way to strip them at the edge, and AWS
+	// MediaPackage v2 rejects any query value containing a literal '=' with
+	// "400 InvalidQueryStringException". Percent-encoding is not an option either
+	// — Fastly compares the value raw and answers "403 signature invalid". Fastly
+	// accepts unpadded values, verified end to end against live-cdn.bcc.media.
 	return fmt.Sprintf(
 		"FS-Policy=%s&FS-Signature=%s&FS-Key-Id=%s",
-		base64.StdEncoding.EncodeToString([]byte(policyEncoded)),
-		base64.StdEncoding.EncodeToString(sig),
+		base64.RawStdEncoding.EncodeToString([]byte(policyEncoded)),
+		base64.RawStdEncoding.EncodeToString(sig),
 		s.keys.FastlyKeyID,
 	), nil
 }
